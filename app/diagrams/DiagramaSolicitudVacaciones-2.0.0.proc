@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:decision="http://www.bonitasoft.org/ns/bpm/process/decision" xmlns:expression="http://www.bonitasoft.org/ns/bpm/expression" xmlns:notation="http://www.eclipse.org/gmf/runtime/1.0.3/notation" xmlns:process="http://www.bonitasoft.org/ns/bpm/process">
+  <process:MainProcess xmi:id="_crTs0F0HEfGY4JNHxMAN1g" name="DiagramaSolicitudVacaciones" version="2.0.0" bonitaModelVersion="9">
+    <elements xmi:type="process:Pool" xmi:id="_crTs0V0HEfGY4JNHxMAN1g" name="SolicitudVacaciones" version="2.0.0">
+      <elements xmi:type="process:Lane" xmi:id="_crTs0l0HEfGY4JNHxMAN1g" name="Empleado (lane) " actor="_crTtLV0HEfGY4JNHxMAN1g">
+        <elements xmi:type="process:StartEvent" xmi:id="_crTs010HEfGY4JNHxMAN1g" name="Ingresar solicitud" outgoing="_crTtFV0HEfGY4JNHxMAN1g">
+          <dynamicLabel xmi:type="expression:Expression" xmi:id="_crTs1F0HEfGY4JNHxMAN1g" name="" content="" returnTypeFixed="true"/>
+          <dynamicDescription xmi:type="expression:Expression" xmi:id="_crTs1V0HEfGY4JNHxMAN1g" name="" content="" returnTypeFixed="true"/>
+          <stepSummary xmi:type="expression:Expression" xmi:id="_crTs1l0HEfGY4JNHxMAN1g" name="" content="" returnTypeFixed="true"/>
+        </elements>
+        <elements xmi:type="process:Task" xmi:id="_crTs110HEfGY4JNHxMAN1g" name="Validar solicitud" outgoing="_crTtGF0HEfGY4JNHxMAN1g" incoming="_crTtFV0HEfGY4JNHxMAN1g" overrideActorsOfTheLane="false">
+          <dynamicLabel xmi:type="expression:Expression" xmi:id="_crTs2F0HEfGY4JNHxMAN1g" name="" content="" returnTypeFixed="true"/>
+          <dynamicDescription xmi:type="expression:Expression" xmi:id="_crTs2V0HEfGY4JNHxMAN1g" name="" content="" returnTypeFixed="true"/>
+          <stepSummary xmi:type="expression:Expression" xmi:id="_crTs2l0HEfGY4JNHxMAN1g" name="" content="" returnTypeFixed="true"/>
+          <operations xmi:type="expression:Operation" xmi:id="_8h5XAl0fEfGY4JNHxMAN1g">
+            <leftOperand xmi:type="expression:Expression" xmi:id="_8h5XA10fEfGY4JNHxMAN1g" name="solicitudVacaciones" content="solicitudVacaciones" type="TYPE_VARIABLE" returnType="com.company.model.SolicitudVacaciones">
+              <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_8h5XBF0fEfGY4JNHxMAN1g" name="solicitudVacaciones" dataType="_crTtRl0HEfGY4JNHxMAN1g" className="com.company.model.SolicitudVacaciones"/>
+            </leftOperand>
+            <rightOperand xmi:type="expression:Expression" xmi:id="_8h5XBV0fEfGY4JNHxMAN1g" name="solicitudVacacionesInput.estaAprobado" content="solicitudVacacionesInput?.estaAprobado" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Boolean">
+              <referencedElements xmi:type="process:ContractInput" xmi:id="_8h5XBl0fEfGY4JNHxMAN1g" name="solicitudVacacionesInput" type="COMPLEX" createMode="false"/>
+            </rightOperand>
+            <operator xmi:type="expression:Operator" xmi:id="_8h5XB10fEfGY4JNHxMAN1g" type="JAVA_METHOD" expression="setEstaAprobado">
+              <inputTypes>java.lang.Boolean</inputTypes>
+            </operator>
+          </operations>
+          <loopCondition xmi:type="expression:Expression" xmi:id="_crTs210HEfGY4JNHxMAN1g" name="" content="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+          <loopMaximum xmi:type="expression:Expression" xmi:id="_crTs3F0HEfGY4JNHxMAN1g" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
+          <cardinalityExpression xmi:type="expression:Expression" xmi:id="_crTs3V0HEfGY4JNHxMAN1g" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
+          <iteratorExpression xmi:type="expression:Expression" xmi:id="_crTs3l0HEfGY4JNHxMAN1g" name="multiInstanceIterator" content="multiInstanceIterator" type="MULTIINSTANCE_ITERATOR_TYPE" returnType="java.lang.Object" returnTypeFixed="true"/>
+          <completionCondition xmi:type="expression:Expression" xmi:id="_crTs310HEfGY4JNHxMAN1g" name="" content="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+          <BoundaryIntermediateEvents xmi:type="process:NonInterruptingBoundaryTimerEvent" xmi:id="_crTs4F0HEfGY4JNHxMAN1g" name="Enviar recordatorio después de 5s" outgoing="_crTtJ10HEfGY4JNHxMAN1g">
+            <condition xmi:type="expression:Expression" xmi:id="_crTs4V0HEfGY4JNHxMAN1g" name="00:00:05" content="5000L" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Long"/>
+          </BoundaryIntermediateEvents>
+          <formMapping xmi:type="process:FormMapping" xmi:id="_crTs4l0HEfGY4JNHxMAN1g">
+            <targetForm xmi:type="expression:Expression" xmi:id="_XTXq4F0fEfGY4JNHxMAN1g" name="" content="" type="FORM_REFERENCE_TYPE" returnTypeFixed="true"/>
+          </formMapping>
+          <contract xmi:type="process:Contract" xmi:id="_crTs5F0HEfGY4JNHxMAN1g">
+            <inputs xmi:type="process:ContractInput" xmi:id="_8h5XAF0fEfGY4JNHxMAN1g" name="solicitudVacacionesInput" type="COMPLEX" dataReference="solicitudVacaciones" createMode="false">
+              <inputs xmi:type="process:ContractInput" xmi:id="_8h5XAV0fEfGY4JNHxMAN1g" name="estaAprobado" type="BOOLEAN" createMode="false"/>
+            </inputs>
+          </contract>
+          <expectedDuration xmi:type="expression:Expression" xmi:id="_crTs5V0HEfGY4JNHxMAN1g" name="" content="" returnType="java.lang.Long" returnTypeFixed="true"/>
+        </elements>
+        <elements xmi:type="process:ServiceTask" xmi:id="_crTs5l0HEfGY4JNHxMAN1g" name="Notificar aprobación" outgoing="_crTtIV0HEfGY4JNHxMAN1g" incoming="_crTtG10HEfGY4JNHxMAN1g">
+          <dynamicLabel xmi:type="expression:Expression" xmi:id="_crTs510HEfGY4JNHxMAN1g" name="" content="" returnTypeFixed="true"/>
+          <dynamicDescription xmi:type="expression:Expression" xmi:id="_crTs6F0HEfGY4JNHxMAN1g" name="" content="" returnTypeFixed="true"/>
+          <stepSummary xmi:type="expression:Expression" xmi:id="_crTs6V0HEfGY4JNHxMAN1g" name="" content="" returnTypeFixed="true"/>
+          <loopCondition xmi:type="expression:Expression" xmi:id="_crTs6l0HEfGY4JNHxMAN1g" name="" content="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+          <loopMaximum xmi:type="expression:Expression" xmi:id="_crTs610HEfGY4JNHxMAN1g" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
+          <cardinalityExpression xmi:type="expression:Expression" xmi:id="_crTs7F0HEfGY4JNHxMAN1g" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
+          <iteratorExpression xmi:type="expression:Expression" xmi:id="_crTs7V0HEfGY4JNHxMAN1g" name="multiInstanceIterator" content="multiInstanceIterator" type="MULTIINSTANCE_ITERATOR_TYPE" returnType="java.lang.Object" returnTypeFixed="true"/>
+          <completionCondition xmi:type="expression:Expression" xmi:id="_crTs7l0HEfGY4JNHxMAN1g" name="" content="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+        </elements>
+        <elements xmi:type="process:ServiceTask" xmi:id="_crTs710HEfGY4JNHxMAN1g" name="Notificar Rechazo" outgoing="_crTtJF0HEfGY4JNHxMAN1g" incoming="_crTtHl0HEfGY4JNHxMAN1g">
+          <dynamicLabel xmi:type="expression:Expression" xmi:id="_crTs8F0HEfGY4JNHxMAN1g" name="" content="" returnTypeFixed="true"/>
+          <dynamicDescription xmi:type="expression:Expression" xmi:id="_crTs8V0HEfGY4JNHxMAN1g" name="" content="" returnTypeFixed="true"/>
+          <stepSummary xmi:type="expression:Expression" xmi:id="_crTs8l0HEfGY4JNHxMAN1g" name="" content="" returnTypeFixed="true"/>
+          <loopCondition xmi:type="expression:Expression" xmi:id="_crTs810HEfGY4JNHxMAN1g" name="" content="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+          <loopMaximum xmi:type="expression:Expression" xmi:id="_crTs9F0HEfGY4JNHxMAN1g" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
+          <cardinalityExpression xmi:type="expression:Expression" xmi:id="_crTs9V0HEfGY4JNHxMAN1g" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
+          <iteratorExpression xmi:type="expression:Expression" xmi:id="_crTs9l0HEfGY4JNHxMAN1g" name="multiInstanceIterator" content="multiInstanceIterator" type="MULTIINSTANCE_ITERATOR_TYPE" returnType="java.lang.Object" returnTypeFixed="true"/>
+          <completionCondition xmi:type="expression:Expression" xmi:id="_crTs910HEfGY4JNHxMAN1g" name="" content="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+        </elements>
+        <elements xmi:type="process:EndEvent" xmi:id="_crTs-F0HEfGY4JNHxMAN1g" name="Fin Solicitud Aprobada" incoming="_crTtIV0HEfGY4JNHxMAN1g">
+          <dynamicLabel xmi:type="expression:Expression" xmi:id="_crTs-V0HEfGY4JNHxMAN1g" name="" content="" returnTypeFixed="true"/>
+          <dynamicDescription xmi:type="expression:Expression" xmi:id="_crTs-l0HEfGY4JNHxMAN1g" name="" content="" returnTypeFixed="true"/>
+          <stepSummary xmi:type="expression:Expression" xmi:id="_crTs-10HEfGY4JNHxMAN1g" name="" content="" returnTypeFixed="true"/>
+        </elements>
+        <elements xmi:type="process:EndEvent" xmi:id="_crTs_F0HEfGY4JNHxMAN1g" name="Fin Solicitud Rechazada" incoming="_crTtJF0HEfGY4JNHxMAN1g">
+          <dynamicLabel xmi:type="expression:Expression" xmi:id="_crTs_V0HEfGY4JNHxMAN1g" name="" content="" returnTypeFixed="true"/>
+          <dynamicDescription xmi:type="expression:Expression" xmi:id="_crTs_l0HEfGY4JNHxMAN1g" name="" content="" returnTypeFixed="true"/>
+          <stepSummary xmi:type="expression:Expression" xmi:id="_crTs_10HEfGY4JNHxMAN1g" name="" content="" returnTypeFixed="true"/>
+        </elements>
+        <elements xmi:type="process:XORGateway" xmi:id="_crTtAF0HEfGY4JNHxMAN1g" name="¿solicitud aprobada?" outgoing="_crTtG10HEfGY4JNHxMAN1g _crTtHl0HEfGY4JNHxMAN1g" incoming="_crTtGF0HEfGY4JNHxMAN1g">
+          <dynamicLabel xmi:type="expression:Expression" xmi:id="_crTtAV0HEfGY4JNHxMAN1g" name="" content="" returnTypeFixed="true"/>
+          <dynamicDescription xmi:type="expression:Expression" xmi:id="_crTtAl0HEfGY4JNHxMAN1g" name="" content="" returnTypeFixed="true"/>
+          <stepSummary xmi:type="expression:Expression" xmi:id="_crTtA10HEfGY4JNHxMAN1g" name="" content="" returnTypeFixed="true"/>
+        </elements>
+        <elements xmi:type="process:ServiceTask" xmi:id="_crTtBF0HEfGY4JNHxMAN1g" name="Enviar recordatorio de validación" outgoing="_crTtKl0HEfGY4JNHxMAN1g" incoming="_crTtJ10HEfGY4JNHxMAN1g">
+          <dynamicLabel xmi:type="expression:Expression" xmi:id="_crTtBV0HEfGY4JNHxMAN1g" name="" content="" returnTypeFixed="true"/>
+          <dynamicDescription xmi:type="expression:Expression" xmi:id="_crTtBl0HEfGY4JNHxMAN1g" name="" content="" returnTypeFixed="true"/>
+          <stepSummary xmi:type="expression:Expression" xmi:id="_crTtB10HEfGY4JNHxMAN1g" name="" content="" returnTypeFixed="true"/>
+          <loopCondition xmi:type="expression:Expression" xmi:id="_crTtCF0HEfGY4JNHxMAN1g" name="" content="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+          <loopMaximum xmi:type="expression:Expression" xmi:id="_crTtCV0HEfGY4JNHxMAN1g" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
+          <cardinalityExpression xmi:type="expression:Expression" xmi:id="_crTtCl0HEfGY4JNHxMAN1g" name="" content="" returnType="java.lang.Integer" returnTypeFixed="true"/>
+          <iteratorExpression xmi:type="expression:Expression" xmi:id="_crTtC10HEfGY4JNHxMAN1g" name="multiInstanceIterator" content="multiInstanceIterator" type="MULTIINSTANCE_ITERATOR_TYPE" returnType="java.lang.Object" returnTypeFixed="true"/>
+          <completionCondition xmi:type="expression:Expression" xmi:id="_crTtDF0HEfGY4JNHxMAN1g" name="" content="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+        </elements>
+        <elements xmi:type="process:EndEvent" xmi:id="_crTtDV0HEfGY4JNHxMAN1g" name="Fin - recordatorio enviado" incoming="_crTtKl0HEfGY4JNHxMAN1g">
+          <dynamicLabel xmi:type="expression:Expression" xmi:id="_crTtDl0HEfGY4JNHxMAN1g" name="" content="" returnTypeFixed="true"/>
+          <dynamicDescription xmi:type="expression:Expression" xmi:id="_crTtD10HEfGY4JNHxMAN1g" name="" content="" returnTypeFixed="true"/>
+          <stepSummary xmi:type="expression:Expression" xmi:id="_crTtEF0HEfGY4JNHxMAN1g" name="" content="" returnTypeFixed="true"/>
+        </elements>
+      </elements>
+      <data xmi:type="process:BusinessObjectData" xmi:id="_MIQ0cF0LEfGY4JNHxMAN1g" name="solicitudVacaciones" dataType="_crTtRl0HEfGY4JNHxMAN1g" className="com.company.model.SolicitudVacaciones">
+        <defaultValue xmi:type="expression:Expression" xmi:id="_7T86Al0bEfGY4JNHxMAN1g" name="initSolicitudVacaciones()" content="import org.bonitasoft.engine.identity.UserNotFoundException&#xA;&#xA;def solicitudVacacionesVar = new com.company.model.SolicitudVacaciones()&#xA;solicitudVacacionesVar.fechaInicio = solicitudVacacionesInput?.fechaInicio&#xA;solicitudVacacionesVar.numeroDIas = solicitudVacacionesInput?.numeroDIas&#xA;&#xA;try {&#xA;&#x9;def processInitiator = apiAccessor.getIdentityAPI().getUser(apiAccessor.getProcessAPI()&#xA;&#x9;&#x9;&#x9;.getProcessInstance(processInstanceId)&#xA;&#x9;&#x9;&#x9;.getStartedBy())&#xA;&#x9;&#x9;&#x9;&#xA;&#x9;// ¡ESTA LÍNEA ES LA QUE FALTA!: Asigna el ID del usuario encontrado al atributo del BDM&#xA;&#x9;solicitudVacacionesVar.solicitanteId = processInitiator.id&#xA;&#xA;} catch(UserNotFoundException e) {&#xA;&#x9;// Si el usuario no se encuentra o el sistema inició el proceso, se le asigna un ID genérico&#xA;&#x9;solicitudVacacionesVar.solicitanteId = -1L&#xA;}&#xA;&#xA;return solicitudVacacionesVar" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="com.company.model.SolicitudVacaciones">
+          <referencedElements xmi:type="expression:Expression" xmi:id="_sBeHEF0eEfGY4JNHxMAN1g" name="processInstanceId" content="processInstanceId" type="TYPE_ENGINE_CONSTANT" returnType="java.lang.Long"/>
+          <referencedElements xmi:type="process:ContractInput" xmi:id="_sBeHEV0eEfGY4JNHxMAN1g" name="solicitudVacacionesInput" type="COMPLEX"/>
+          <referencedElements xmi:type="expression:Expression" xmi:id="_sBeHEl0eEfGY4JNHxMAN1g" name="apiAccessor" content="apiAccessor" type="TYPE_ENGINE_CONSTANT" returnType="org.bonitasoft.engine.api.APIAccessor"/>
+        </defaultValue>
+      </data>
+      <formMapping xmi:type="process:FormMapping" xmi:id="_crTtEV0HEfGY4JNHxMAN1g">
+        <targetForm xmi:type="expression:Expression" xmi:id="_XTXq4V0fEfGY4JNHxMAN1g" name="" content="" type="FORM_REFERENCE_TYPE" returnTypeFixed="true"/>
+      </formMapping>
+      <overviewFormMapping xmi:type="process:FormMapping" xmi:id="_crTtE10HEfGY4JNHxMAN1g">
+        <targetForm xmi:type="expression:Expression" xmi:id="_crTtFF0HEfGY4JNHxMAN1g" name="" content="" type="FORM_REFERENCE_TYPE" returnTypeFixed="true"/>
+      </overviewFormMapping>
+      <connections xmi:type="process:SequenceFlow" xmi:id="_crTtFV0HEfGY4JNHxMAN1g" target="_crTs110HEfGY4JNHxMAN1g" source="_crTs010HEfGY4JNHxMAN1g">
+        <decisionTable xmi:type="decision:DecisionTable" xmi:id="_crTtFl0HEfGY4JNHxMAN1g"/>
+        <condition xmi:type="expression:Expression" xmi:id="_crTtF10HEfGY4JNHxMAN1g" name="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+      </connections>
+      <connections xmi:type="process:SequenceFlow" xmi:id="_crTtGF0HEfGY4JNHxMAN1g" target="_crTtAF0HEfGY4JNHxMAN1g" source="_crTs110HEfGY4JNHxMAN1g">
+        <decisionTable xmi:type="decision:DecisionTable" xmi:id="_crTtGV0HEfGY4JNHxMAN1g"/>
+        <condition xmi:type="expression:Expression" xmi:id="_crTtGl0HEfGY4JNHxMAN1g" name="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+      </connections>
+      <connections xmi:type="process:SequenceFlow" xmi:id="_crTtG10HEfGY4JNHxMAN1g" name="Si" target="_crTs5l0HEfGY4JNHxMAN1g" source="_crTtAF0HEfGY4JNHxMAN1g">
+        <decisionTable xmi:type="decision:DecisionTable" xmi:id="_crTtHF0HEfGY4JNHxMAN1g"/>
+        <condition xmi:type="expression:Expression" xmi:id="_crTtHV0HEfGY4JNHxMAN1g" name="newScript()" content="solicitudVacaciones.estaAprobadotrue" interpreter="GROOVY" type="TYPE_READ_ONLY_SCRIPT" returnType="java.lang.Boolean" returnTypeFixed="true">
+          <referencedElements xmi:type="process:BusinessObjectData" xmi:id="_Zow_gF0gEfGY4JNHxMAN1g" name="solicitudVacaciones" dataType="_crTtRl0HEfGY4JNHxMAN1g" className="com.company.model.SolicitudVacaciones"/>
+        </condition>
+      </connections>
+      <connections xmi:type="process:SequenceFlow" xmi:id="_crTtHl0HEfGY4JNHxMAN1g" name="No" target="_crTs710HEfGY4JNHxMAN1g" source="_crTtAF0HEfGY4JNHxMAN1g" isDefault="true">
+        <decisionTable xmi:type="decision:DecisionTable" xmi:id="_crTtH10HEfGY4JNHxMAN1g"/>
+        <condition xmi:type="expression:Expression" xmi:id="_crTtIF0HEfGY4JNHxMAN1g" name="" content="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+      </connections>
+      <connections xmi:type="process:SequenceFlow" xmi:id="_crTtIV0HEfGY4JNHxMAN1g" target="_crTs-F0HEfGY4JNHxMAN1g" source="_crTs5l0HEfGY4JNHxMAN1g">
+        <decisionTable xmi:type="decision:DecisionTable" xmi:id="_crTtIl0HEfGY4JNHxMAN1g"/>
+        <condition xmi:type="expression:Expression" xmi:id="_crTtI10HEfGY4JNHxMAN1g" name="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+      </connections>
+      <connections xmi:type="process:SequenceFlow" xmi:id="_crTtJF0HEfGY4JNHxMAN1g" target="_crTs_F0HEfGY4JNHxMAN1g" source="_crTs710HEfGY4JNHxMAN1g">
+        <decisionTable xmi:type="decision:DecisionTable" xmi:id="_crTtJV0HEfGY4JNHxMAN1g"/>
+        <condition xmi:type="expression:Expression" xmi:id="_crTtJl0HEfGY4JNHxMAN1g" name="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+      </connections>
+      <connections xmi:type="process:SequenceFlow" xmi:id="_crTtJ10HEfGY4JNHxMAN1g" target="_crTtBF0HEfGY4JNHxMAN1g" source="_crTs4F0HEfGY4JNHxMAN1g">
+        <decisionTable xmi:type="decision:DecisionTable" xmi:id="_crTtKF0HEfGY4JNHxMAN1g"/>
+        <condition xmi:type="expression:Expression" xmi:id="_crTtKV0HEfGY4JNHxMAN1g" name="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+      </connections>
+      <connections xmi:type="process:SequenceFlow" xmi:id="_crTtKl0HEfGY4JNHxMAN1g" target="_crTtDV0HEfGY4JNHxMAN1g" source="_crTtBF0HEfGY4JNHxMAN1g">
+        <decisionTable xmi:type="decision:DecisionTable" xmi:id="_crTtK10HEfGY4JNHxMAN1g"/>
+        <condition xmi:type="expression:Expression" xmi:id="_crTtLF0HEfGY4JNHxMAN1g" name="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
+      </connections>
+      <actors xmi:type="process:Actor" xmi:id="_crTtLV0HEfGY4JNHxMAN1g" documentation="Este es un ejemplo de actor que está mapeado a cualquier usuario de la organización ACME" name="Employee actor" initiator="true"/>
+      <contract xmi:type="process:Contract" xmi:id="_crTtLl0HEfGY4JNHxMAN1g">
+        <inputs xmi:type="process:ContractInput" xmi:id="_7T8S8F0bEfGY4JNHxMAN1g" name="solicitudVacacionesInput" type="COMPLEX" dataReference="solicitudVacaciones">
+          <inputs xmi:type="process:ContractInput" xmi:id="_7T8S8V0bEfGY4JNHxMAN1g" name="fechaInicio" type="LOCALDATE"/>
+          <inputs xmi:type="process:ContractInput" xmi:id="_7T8S8l0bEfGY4JNHxMAN1g" name="numeroDIas" type="INTEGER"/>
+        </inputs>
+        <constraints xmi:type="process:ContractConstraint" xmi:id="_7T86AF0bEfGY4JNHxMAN1g" expression="solicitudVacacionesInput?.fechaInicio != null" errorMessage="fechaInicio is mandatory for SolicitudVacaciones" name="mandatory_solicitudVacacionesInput_fechaInicio">
+          <inputNames>solicitudVacacionesInput</inputNames>
+        </constraints>
+        <constraints xmi:type="process:ContractConstraint" xmi:id="_7T86AV0bEfGY4JNHxMAN1g" expression="solicitudVacacionesInput?.numeroDIas != null" errorMessage="numeroDIas is mandatory for SolicitudVacaciones" name="mandatory_solicitudVacacionesInput_numeroDIas">
+          <inputNames>solicitudVacacionesInput</inputNames>
+        </constraints>
+      </contract>
+      <searchIndexes xmi:type="process:SearchIndex" xmi:id="_crTtL10HEfGY4JNHxMAN1g">
+        <name xmi:type="expression:Expression" xmi:id="_crTtMF0HEfGY4JNHxMAN1g" content="" returnTypeFixed="true"/>
+        <value xmi:type="expression:Expression" xmi:id="_crTtMV0HEfGY4JNHxMAN1g" content="" returnTypeFixed="true"/>
+      </searchIndexes>
+      <searchIndexes xmi:type="process:SearchIndex" xmi:id="_crTtMl0HEfGY4JNHxMAN1g">
+        <name xmi:type="expression:Expression" xmi:id="_crTtM10HEfGY4JNHxMAN1g" content="" returnTypeFixed="true"/>
+        <value xmi:type="expression:Expression" xmi:id="_crTtNF0HEfGY4JNHxMAN1g" content="" returnTypeFixed="true"/>
+      </searchIndexes>
+      <searchIndexes xmi:type="process:SearchIndex" xmi:id="_crTtNV0HEfGY4JNHxMAN1g">
+        <name xmi:type="expression:Expression" xmi:id="_crTtNl0HEfGY4JNHxMAN1g" content="" returnTypeFixed="true"/>
+        <value xmi:type="expression:Expression" xmi:id="_crTtN10HEfGY4JNHxMAN1g" content="" returnTypeFixed="true"/>
+      </searchIndexes>
+      <searchIndexes xmi:type="process:SearchIndex" xmi:id="_crTtOF0HEfGY4JNHxMAN1g">
+        <name xmi:type="expression:Expression" xmi:id="_crTtOV0HEfGY4JNHxMAN1g" content="" returnTypeFixed="true"/>
+        <value xmi:type="expression:Expression" xmi:id="_crTtOl0HEfGY4JNHxMAN1g" content="" returnTypeFixed="true"/>
+      </searchIndexes>
+      <searchIndexes xmi:type="process:SearchIndex" xmi:id="_crTtO10HEfGY4JNHxMAN1g">
+        <name xmi:type="expression:Expression" xmi:id="_crTtPF0HEfGY4JNHxMAN1g" content="" returnTypeFixed="true"/>
+        <value xmi:type="expression:Expression" xmi:id="_crTtPV0HEfGY4JNHxMAN1g" content="" returnTypeFixed="true"/>
+      </searchIndexes>
+    </elements>
+    <datatypes xmi:type="process:BooleanType" xmi:id="_crTtPl0HEfGY4JNHxMAN1g" name="Boolean"/>
+    <datatypes xmi:type="process:DateType" xmi:id="_crTtP10HEfGY4JNHxMAN1g" name="Date"/>
+    <datatypes xmi:type="process:IntegerType" xmi:id="_crTtQF0HEfGY4JNHxMAN1g" name="Integer"/>
+    <datatypes xmi:type="process:LongType" xmi:id="_crTtQV0HEfGY4JNHxMAN1g" name="Long"/>
+    <datatypes xmi:type="process:DoubleType" xmi:id="_crTtQl0HEfGY4JNHxMAN1g" name="Double"/>
+    <datatypes xmi:type="process:StringType" xmi:id="_crTtQ10HEfGY4JNHxMAN1g" name="Text"/>
+    <datatypes xmi:type="process:JavaType" xmi:id="_crTtRF0HEfGY4JNHxMAN1g" name="Java_object"/>
+    <datatypes xmi:type="process:XMLType" xmi:id="_crTtRV0HEfGY4JNHxMAN1g" name="XML"/>
+    <datatypes xmi:type="process:BusinessObjectType" xmi:id="_crTtRl0HEfGY4JNHxMAN1g" name="Business_Object"/>
+  </process:MainProcess>
+  <notation:Diagram xmi:id="_crTtR10HEfGY4JNHxMAN1g" type="Process" element="_crTs0F0HEfGY4JNHxMAN1g" name="MiDiagrama" measurementUnit="Pixel">
+    <children xmi:type="notation:Node" xmi:id="_crTtSF0HEfGY4JNHxMAN1g" type="2007" element="_crTs0V0HEfGY4JNHxMAN1g">
+      <children xmi:type="notation:DecorationNode" xmi:id="_crTtSV0HEfGY4JNHxMAN1g" type="5008"/>
+      <children xmi:type="notation:DecorationNode" xmi:id="_crTtSl0HEfGY4JNHxMAN1g" type="7001">
+        <children xmi:type="notation:Node" xmi:id="_crTtS10HEfGY4JNHxMAN1g" type="3007" element="_crTs0l0HEfGY4JNHxMAN1g">
+          <children xmi:type="notation:DecorationNode" xmi:id="_crTtTF0HEfGY4JNHxMAN1g" type="5007"/>
+          <children xmi:type="notation:DecorationNode" xmi:id="_crTtTV0HEfGY4JNHxMAN1g" type="7002">
+            <children xmi:type="notation:Shape" xmi:id="_crTtTl0HEfGY4JNHxMAN1g" type="3005" element="_crTs110HEfGY4JNHxMAN1g" fontName="Adwaita Sans" fillColor="14334392" lineColor="10710316">
+              <children xmi:type="notation:DecorationNode" xmi:id="_crTtT10HEfGY4JNHxMAN1g" type="5005"/>
+              <children xmi:type="notation:Shape" xmi:id="_crTtUF0HEfGY4JNHxMAN1g" type="3064" element="_crTs4F0HEfGY4JNHxMAN1g" fontName="Adwaita Sans">
+                <children xmi:type="notation:DecorationNode" xmi:id="_crTtUV0HEfGY4JNHxMAN1g" type="5094">
+                  <layoutConstraint xmi:type="notation:Location" xmi:id="_crTtUl0HEfGY4JNHxMAN1g" y="5"/>
+                </children>
+                <layoutConstraint xmi:type="notation:Bounds" xmi:id="_crTtU10HEfGY4JNHxMAN1g" x="37" y="42"/>
+              </children>
+              <layoutConstraint xmi:type="notation:Bounds" xmi:id="_crTtVF0HEfGY4JNHxMAN1g" x="160" y="97"/>
+            </children>
+            <children xmi:type="notation:Shape" xmi:id="_crTtVV0HEfGY4JNHxMAN1g" type="3002" element="_crTs010HEfGY4JNHxMAN1g" fontName="Adwaita Sans">
+              <children xmi:type="notation:DecorationNode" xmi:id="_crTtVl0HEfGY4JNHxMAN1g" type="5024">
+                <layoutConstraint xmi:type="notation:Location" xmi:id="_crTtV10HEfGY4JNHxMAN1g" y="5"/>
+              </children>
+              <layoutConstraint xmi:type="notation:Bounds" xmi:id="_crTtWF0HEfGY4JNHxMAN1g" x="60" y="105"/>
+            </children>
+            <children xmi:type="notation:Shape" xmi:id="_crTtWV0HEfGY4JNHxMAN1g" type="3027" element="_crTs5l0HEfGY4JNHxMAN1g" fontName="Adwaita Sans" fillColor="14334392" lineColor="10710316">
+              <children xmi:type="notation:DecorationNode" xmi:id="_crTtWl0HEfGY4JNHxMAN1g" type="5017"/>
+              <layoutConstraint xmi:type="notation:Bounds" xmi:id="_crTtW10HEfGY4JNHxMAN1g" x="473" y="10" width="120" height="60"/>
+            </children>
+            <children xmi:type="notation:Shape" xmi:id="_crTtXF0HEfGY4JNHxMAN1g" type="3027" element="_crTs710HEfGY4JNHxMAN1g" fontName="Adwaita Sans" fillColor="14334392" lineColor="10710316">
+              <children xmi:type="notation:DecorationNode" xmi:id="_crTtXV0HEfGY4JNHxMAN1g" type="5017"/>
+              <layoutConstraint xmi:type="notation:Bounds" xmi:id="_crTtXl0HEfGY4JNHxMAN1g" x="484" y="162"/>
+            </children>
+            <children xmi:type="notation:Shape" xmi:id="_crTtX10HEfGY4JNHxMAN1g" type="3003" element="_crTs-F0HEfGY4JNHxMAN1g" fontName="Adwaita Sans">
+              <children xmi:type="notation:DecorationNode" xmi:id="_crTtYF0HEfGY4JNHxMAN1g" type="5025">
+                <layoutConstraint xmi:type="notation:Location" xmi:id="_crTtYV0HEfGY4JNHxMAN1g" y="5"/>
+              </children>
+              <layoutConstraint xmi:type="notation:Bounds" xmi:id="_crTtYl0HEfGY4JNHxMAN1g" x="688" y="25"/>
+            </children>
+            <children xmi:type="notation:Shape" xmi:id="_crTtY10HEfGY4JNHxMAN1g" type="3003" element="_crTs_F0HEfGY4JNHxMAN1g" fontName="Adwaita Sans">
+              <children xmi:type="notation:DecorationNode" xmi:id="_crTtZF0HEfGY4JNHxMAN1g" type="5025">
+                <layoutConstraint xmi:type="notation:Location" xmi:id="_crTtZV0HEfGY4JNHxMAN1g" y="5"/>
+              </children>
+              <layoutConstraint xmi:type="notation:Bounds" xmi:id="_crTtZl0HEfGY4JNHxMAN1g" x="688" y="172"/>
+            </children>
+            <children xmi:type="notation:Shape" xmi:id="_crTtZ10HEfGY4JNHxMAN1g" type="3008" element="_crTtAF0HEfGY4JNHxMAN1g" fontName="Adwaita Sans">
+              <children xmi:type="notation:DecorationNode" xmi:id="_crTtaF0HEfGY4JNHxMAN1g" type="5026">
+                <layoutConstraint xmi:type="notation:Location" xmi:id="_crTtaV0HEfGY4JNHxMAN1g" y="5"/>
+              </children>
+              <layoutConstraint xmi:type="notation:Bounds" xmi:id="_crTtal0HEfGY4JNHxMAN1g" x="327" y="97" width="43" height="43"/>
+            </children>
+            <children xmi:type="notation:Shape" xmi:id="_crTta10HEfGY4JNHxMAN1g" type="3027" element="_crTtBF0HEfGY4JNHxMAN1g" fontName="Adwaita Sans" fillColor="14334392" lineColor="10710316">
+              <children xmi:type="notation:DecorationNode" xmi:id="_crTtbF0HEfGY4JNHxMAN1g" type="5017"/>
+              <layoutConstraint xmi:type="notation:Bounds" xmi:id="_crTtbV0HEfGY4JNHxMAN1g" x="150" y="236" width="120" height="60"/>
+            </children>
+            <children xmi:type="notation:Shape" xmi:id="_crTtbl0HEfGY4JNHxMAN1g" type="3003" element="_crTtDV0HEfGY4JNHxMAN1g" fontName="Adwaita Sans">
+              <children xmi:type="notation:DecorationNode" xmi:id="_crTtb10HEfGY4JNHxMAN1g" type="5025">
+                <layoutConstraint xmi:type="notation:Location" xmi:id="_crTtcF0HEfGY4JNHxMAN1g" y="5"/>
+              </children>
+              <layoutConstraint xmi:type="notation:Bounds" xmi:id="_crTtcV0HEfGY4JNHxMAN1g" x="403" y="255"/>
+            </children>
+          </children>
+          <styles xmi:type="notation:DescriptionStyle" xmi:id="_crTtcl0HEfGY4JNHxMAN1g"/>
+          <styles xmi:type="notation:FontStyle" xmi:id="_crTtc10HEfGY4JNHxMAN1g" fontName="Adwaita Sans"/>
+          <styles xmi:type="notation:LineStyle" xmi:id="_crTtdF0HEfGY4JNHxMAN1g"/>
+          <styles xmi:type="notation:FillStyle" xmi:id="_crTtdV0HEfGY4JNHxMAN1g"/>
+          <layoutConstraint xmi:type="notation:Bounds" xmi:id="_crTtdl0HEfGY4JNHxMAN1g" x="23" y="10" width="1297" height="422"/>
+        </children>
+      </children>
+      <styles xmi:type="notation:DescriptionStyle" xmi:id="_crTtd10HEfGY4JNHxMAN1g"/>
+      <styles xmi:type="notation:FontStyle" xmi:id="_crTteF0HEfGY4JNHxMAN1g" fontName="Adwaita Sans"/>
+      <styles xmi:type="notation:LineStyle" xmi:id="_crTteV0HEfGY4JNHxMAN1g"/>
+      <styles xmi:type="notation:FillStyle" xmi:id="_crTtel0HEfGY4JNHxMAN1g"/>
+      <layoutConstraint xmi:type="notation:Bounds" xmi:id="_crTte10HEfGY4JNHxMAN1g" width="1320" height="250"/>
+    </children>
+    <styles xmi:type="notation:DiagramStyle" xmi:id="_crTtfF0HEfGY4JNHxMAN1g"/>
+    <edges xmi:type="notation:Connector" xmi:id="_crTtfV0HEfGY4JNHxMAN1g" type="4001" element="_crTtFV0HEfGY4JNHxMAN1g" source="_crTtVV0HEfGY4JNHxMAN1g" target="_crTtTl0HEfGY4JNHxMAN1g" roundedBendpointsRadius="10" routing="Rectilinear">
+      <children xmi:type="notation:DecorationNode" xmi:id="_crTtfl0HEfGY4JNHxMAN1g" type="6001">
+        <layoutConstraint xmi:type="notation:Location" xmi:id="_crTtf10HEfGY4JNHxMAN1g" y="-10"/>
+      </children>
+      <styles xmi:type="notation:FontStyle" xmi:id="_crTtgF0HEfGY4JNHxMAN1g" fontName="Adwaita Sans"/>
+      <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_crTtgV0HEfGY4JNHxMAN1g" points="[0, 0, 0, 0]$[0, 0, 0, 0]"/>
+    </edges>
+    <edges xmi:type="notation:Connector" xmi:id="_crTtgl0HEfGY4JNHxMAN1g" type="4001" element="_crTtGF0HEfGY4JNHxMAN1g" source="_crTtTl0HEfGY4JNHxMAN1g" target="_crTtZ10HEfGY4JNHxMAN1g" roundedBendpointsRadius="10" routing="Rectilinear">
+      <children xmi:type="notation:DecorationNode" xmi:id="_crTtg10HEfGY4JNHxMAN1g" type="6001">
+        <layoutConstraint xmi:type="notation:Location" xmi:id="_crTthF0HEfGY4JNHxMAN1g" y="-10"/>
+      </children>
+      <styles xmi:type="notation:FontStyle" xmi:id="_crTthV0HEfGY4JNHxMAN1g" fontName="Adwaita Sans"/>
+      <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_crTthl0HEfGY4JNHxMAN1g" points="[0, 0, 0, 0]$[0, 0, 0, 0]"/>
+    </edges>
+    <edges xmi:type="notation:Connector" xmi:id="_crTth10HEfGY4JNHxMAN1g" type="4001" element="_crTtG10HEfGY4JNHxMAN1g" source="_crTtZ10HEfGY4JNHxMAN1g" target="_crTtWV0HEfGY4JNHxMAN1g" roundedBendpointsRadius="10" routing="Rectilinear">
+      <children xmi:type="notation:DecorationNode" xmi:id="_crTtiF0HEfGY4JNHxMAN1g" type="6001">
+        <layoutConstraint xmi:type="notation:Location" xmi:id="_crTtiV0HEfGY4JNHxMAN1g" y="-10"/>
+      </children>
+      <styles xmi:type="notation:FontStyle" xmi:id="_crTtil0HEfGY4JNHxMAN1g" fontName="Adwaita Sans"/>
+      <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_crTti10HEfGY4JNHxMAN1g" points="[0, -21, -185, 10]$[0, -61, -185, -30]$[125, -61, -60, -30]"/>
+    </edges>
+    <edges xmi:type="notation:Connector" xmi:id="_crTtjF0HEfGY4JNHxMAN1g" type="4001" element="_crTtHl0HEfGY4JNHxMAN1g" source="_crTtZ10HEfGY4JNHxMAN1g" target="_crTtXF0HEfGY4JNHxMAN1g" roundedBendpointsRadius="10" routing="Rectilinear">
+      <children xmi:type="notation:DecorationNode" xmi:id="_crTtjV0HEfGY4JNHxMAN1g" type="6001">
+        <layoutConstraint xmi:type="notation:Location" xmi:id="_crTtjl0HEfGY4JNHxMAN1g" y="-10"/>
+      </children>
+      <styles xmi:type="notation:FontStyle" xmi:id="_crTtj10HEfGY4JNHxMAN1g" fontName="Adwaita Sans"/>
+      <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_crTtkF0HEfGY4JNHxMAN1g" points="[0, 22, -186, -76]$[0, 97, -186, -1]$[136, 97, -50, -1]"/>
+    </edges>
+    <edges xmi:type="notation:Connector" xmi:id="_crTtkV0HEfGY4JNHxMAN1g" type="4001" element="_crTtIV0HEfGY4JNHxMAN1g" source="_crTtWV0HEfGY4JNHxMAN1g" target="_crTtX10HEfGY4JNHxMAN1g" roundedBendpointsRadius="10" routing="Rectilinear">
+      <children xmi:type="notation:DecorationNode" xmi:id="_crTtkl0HEfGY4JNHxMAN1g" type="6001">
+        <layoutConstraint xmi:type="notation:Location" xmi:id="_crTtk10HEfGY4JNHxMAN1g" y="-10"/>
+      </children>
+      <styles xmi:type="notation:FontStyle" xmi:id="_crTtlF0HEfGY4JNHxMAN1g" fontName="Adwaita Sans"/>
+      <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_crTtlV0HEfGY4JNHxMAN1g" points="[0, 0, 0, 0]$[0, 0, 0, 0]"/>
+    </edges>
+    <edges xmi:type="notation:Connector" xmi:id="_crTtll0HEfGY4JNHxMAN1g" type="4001" element="_crTtJF0HEfGY4JNHxMAN1g" source="_crTtXF0HEfGY4JNHxMAN1g" target="_crTtY10HEfGY4JNHxMAN1g" roundedBendpointsRadius="10" routing="Rectilinear">
+      <children xmi:type="notation:DecorationNode" xmi:id="_crTtl10HEfGY4JNHxMAN1g" type="6001">
+        <layoutConstraint xmi:type="notation:Location" xmi:id="_crTtmF0HEfGY4JNHxMAN1g" y="-10"/>
+      </children>
+      <styles xmi:type="notation:FontStyle" xmi:id="_crTtmV0HEfGY4JNHxMAN1g" fontName="Adwaita Sans"/>
+      <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_crTtml0HEfGY4JNHxMAN1g" points="[0, 0, 0, 0]$[0, 0, 0, 0]"/>
+    </edges>
+    <edges xmi:type="notation:Connector" xmi:id="_crTtm10HEfGY4JNHxMAN1g" type="4001" element="_crTtJ10HEfGY4JNHxMAN1g" source="_crTtUF0HEfGY4JNHxMAN1g" target="_crTta10HEfGY4JNHxMAN1g" roundedBendpointsRadius="10" routing="Rectilinear">
+      <children xmi:type="notation:DecorationNode" xmi:id="_crTtnF0HEfGY4JNHxMAN1g" type="6001">
+        <layoutConstraint xmi:type="notation:Location" xmi:id="_crTtnV0HEfGY4JNHxMAN1g" y="-10"/>
+      </children>
+      <styles xmi:type="notation:FontStyle" xmi:id="_crTtnl0HEfGY4JNHxMAN1g" fontName="Adwaita Sans"/>
+      <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_crTtn10HEfGY4JNHxMAN1g" points="[0, 0, 0, 0]$[0, 0, 0, 0]"/>
+    </edges>
+    <edges xmi:type="notation:Connector" xmi:id="_crTtoF0HEfGY4JNHxMAN1g" type="4001" element="_crTtKl0HEfGY4JNHxMAN1g" source="_crTta10HEfGY4JNHxMAN1g" target="_crTtbl0HEfGY4JNHxMAN1g" roundedBendpointsRadius="10" routing="Rectilinear">
+      <children xmi:type="notation:DecorationNode" xmi:id="_crTtoV0HEfGY4JNHxMAN1g" type="6001">
+        <layoutConstraint xmi:type="notation:Location" xmi:id="_crTtol0HEfGY4JNHxMAN1g" y="-10"/>
+      </children>
+      <styles xmi:type="notation:FontStyle" xmi:id="_crTto10HEfGY4JNHxMAN1g" fontName="Adwaita Sans"/>
+      <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_crTtpF0HEfGY4JNHxMAN1g" points="[0, 0, 0, 0]$[0, 0, 0, 0]"/>
+    </edges>
+  </notation:Diagram>
+</xmi:XMI>
